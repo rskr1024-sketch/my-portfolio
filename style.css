@@ -1,0 +1,399 @@
+/* =========================================
+   基本設定 (リセットと全体の色合い)
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 無印良品やNotion風の背景色 (少し温かみのある白) */
+    background-color: #faf9f6;
+    /* 文字色は真っ黒を避けてダークグレーに */
+    color: #333333;
+    /* 読みやすくスッキリしたフォント */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", symbol, sans-serif;
+    line-height: 1.8;
+}
+
+/* =========================================
+   背景色の切り替え（ストライプレイアウト用）
+========================================= */
+.bg-base {
+    background-color: #faf9f6;
+    /* ベースの生成り色 */
+}
+
+.bg-white {
+    background-color: #ffffff;
+    /* パキッとした白 */
+}
+
+.bg-gray {
+    background-color: #f5f4ef;
+    /* 少しだけ落ち着いたグレーベージュ */
+}
+
+/* =========================================
+   レイアウト (画面幅の調整)
+========================================= */
+header {
+    background-color: rgba(250, 249, 246, 0.95);
+    position: fixed;
+    /* 上部に固定 */
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    /* 元の20pxから28pxへ大きくし、存在感をアップ */
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #790f1f;
+    /* ロゴに無印風の赤を */
+}
+
+nav ul {
+    list-style: none;
+    /* 点マークを消す */
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    /* 色付きの下線を消す */
+    color: #555;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #790f1f;
+}
+
+.header-btn {
+    background-color: #790f1f;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.header-btn:hover {
+    background-color: #5a0a16;
+    color: #fff;
+}
+
+main {
+    padding-top: 60px;
+    /* ヘッダーの高さ分だけ下げる */
+}
+
+.section-inner {
+    max-width: 800px;
+    /* コンテンツの幅を制限 */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   各セクションのデザイン
+========================================= */
+section {
+    padding: 80px 0;
+    /* 少し余白を広げてLPらしく1セクションずつ見やすく */
+    border-bottom: 1px solid #eaeaea;
+    /* 区切り線 */
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+h2 {
+    font-size: 26px;
+    margin-bottom: 40px;
+    color: #790f1f;
+    /* 見出しにも無印風の赤を少し入れて統一感を */
+    border-bottom: 2px solid #790f1f;
+    /* 見出しの下に赤い線を引く */
+    display: inline-block;
+    padding-bottom: 5px;
+    text-align: center;
+}
+
+/* 最初のヒーローセクション（トップ）を少し目立たせる */
+.hero {
+    text-align: center;
+    padding: 140px 0 100px 0;
+}
+
+.hero h2 {
+    font-size: 32px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: none;
+    /* ヒーローだけは下線を消す */
+}
+
+.hero p {
+    color: #790f1f;
+    /* 無印風の少し暗い赤（えんじ色）をアクセントに */
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+/* 共感・問題提起セクション */
+.problem-list {
+    list-style: none;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 4px;
+    border-left: 4px solid #790f1f;
+}
+
+.problem-list li {
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+.problem-list li::before {
+    content: "・";
+    color: #790f1f;
+    margin-right: 5px;
+}
+
+.emphasize {
+    font-size: 18px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.emphasize strong {
+    color: #790f1f;
+    font-size: 22px;
+}
+
+/* 解決策・ベネフィットセクション */
+.solution-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.solution-card {
+    flex: 1;
+    background-color: #faf9f6;
+    padding: 30px;
+    border-radius: 4px;
+    text-align: center;
+    border-top: 3px solid #790f1f;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* より自然で薄い影に */
+}
+
+.solution-card h3 {
+    color: #790f1f;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* サービスリストのデザイン */
+.service-list {
+    list-style: none;
+    /* デフォルトの点マークを消す */
+    margin-top: 20px;
+}
+
+.service-list li {
+    margin-bottom: 25px;
+    padding: 30px;
+    background-color: #ffffff;
+    /* 白背景でカード風に */
+    border-radius: 4px;
+    /* 少しだけ角を丸く（無印は四角いデザインが多い） */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* より自然で薄い影に */
+    border-top: 3px solid #790f1f;
+    /* カードの上部に赤いアクセントライン */
+}
+
+.service-list li strong {
+    font-size: 18px;
+    color: #333;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   ボタンとコンタクトエリアのデザイン
+========================================= */
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    /* ボタンの間の隙間 */
+    margin-top: 30px;
+    flex-wrap: wrap;
+    /* スマホで縦並びになるように */
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #790f1f;
+    /* 無印風の暗い赤（えんじ色） */
+    color: #fff;
+    /* ボタンの文字色 */
+    text-decoration: none;
+    border-radius: 4px;
+    /* 少し角を丸くする */
+    font-weight: bold;
+    transition: all 0.3s ease;
+    /* ホバー時にフワッと色を変える */
+    border: 2px solid #790f1f;
+    /* 枠線ボタン用にあらかじめ線を設定 */
+}
+
+.btn-large {
+    padding: 18px 50px;
+    font-size: 18px;
+}
+
+.btn:hover {
+    background-color: #5a0a16;
+    border-color: #5a0a16;
+    /* ホバー時はさらに深みのある赤に */
+}
+
+/* 枠線のみのボタン (X のリンク用など) */
+.btn-outline {
+    background-color: transparent;
+    /* 背景を透明に */
+    color: #790f1f;
+    /* 文字色を赤に */
+}
+
+.btn-outline:hover {
+    background-color: #790f1f;
+    /* ホバー時に背景を赤に */
+    color: #fff;
+    /* 文字色を白に */
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    color: #666;
+    background-color: #f0eee9;
+    /* フッターも少し温もりのある色に */
+    border-top: 1px solid #eaeaea;
+}
+
+/* =========================================
+   レスポンシブ (スマホ対応)
+========================================= */
+@media screen and (max-width: 768px) {
+
+    /* メニューを隠す */
+    nav ul {
+        display: none;
+    }
+
+    /* 各セクションの余白を少し狭める */
+    section {
+        padding: 60px 0;
+    }
+
+    .hero {
+        padding: 100px 0 60px 0;
+    }
+
+    /* ヒーローのキャッチコピー（スマホ向け） */
+    .hero h2 {
+        font-size: 22px;
+        /* 少し小さく */
+        line-height: 1.8;
+        /* 行間を広げて読みやすく */
+    }
+
+    /* キャッチコピーの途中の改行（<br>）をスマホの時は無効にする */
+    .hero h2 br {
+        display: none;
+    }
+
+    .hero p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    /* いつもの見出し（スマホ向け） */
+    h2 {
+        font-size: 22px;
+        margin-bottom: 30px;
+    }
+
+    /* コンタクトボタン（スマホ向け） */
+    .contact-buttons {
+        flex-direction: column;
+        /* 縦並びにする */
+        gap: 15px;
+    }
+
+    .btn-large {
+        padding: 15px 30px;
+        font-size: 16px;
+        width: 100%;
+        /* ボタン横幅いっぱいに */
+        box-sizing: border-box;
+    }
+
+    /* 解決策カード（スマホ向け） */
+    .solution-grid {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* =========================================
+   アニメーション (フワッと表示させる仕組み)
+========================================= */
+.fade-in {
+    opacity: 0;
+    /* 最初は透明にしておく */
+    transform: translateY(20px);
+    /* 少し下にずらしておく */
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+    /* 1.5秒かけてゆっくりフワッと変化させる */
+}
+
+.fade-in.visible {
+    opacity: 1;
+    /* 完全に見える状態にする */
+    transform: translateY(0);
+    /* 元の位置に戻る */
+}
