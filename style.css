@@ -51,17 +51,17 @@ header {
 .header-inner {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 15px 20px;
+    padding: 20px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-size: 28px;
-    /* 元の20pxから28pxへ大きくし、存在感をアップ */
+    font-size: 34px;
+    /* さらに大きくし、存在感をアップ */
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     color: #790f1f;
     /* ロゴに無印風の赤を */
 }
@@ -70,15 +70,16 @@ nav ul {
     list-style: none;
     /* 点マークを消す */
     display: flex;
-    gap: 20px;
+    gap: 30px;
     align-items: center;
 }
 
 nav a {
     text-decoration: none;
     /* 色付きの下線を消す */
-    color: #555;
-    font-size: 14px;
+    color: #444;
+    font-size: 16px;
+    font-weight: bold;
     transition: color 0.3s;
 }
 
@@ -88,10 +89,11 @@ nav a:hover {
 
 .header-btn {
     background-color: #790f1f;
-    color: #fff;
-    padding: 8px 15px;
-    border-radius: 4px;
+    color: #fff !important;
+    padding: 12px 24px;
+    border-radius: 6px;
     font-weight: bold;
+    font-size: 16px;
 }
 
 .header-btn:hover {
@@ -100,8 +102,8 @@ nav a:hover {
 }
 
 main {
-    padding-top: 60px;
-    /* ヘッダーの高さ分だけ下げる */
+    padding-top: 90px;
+    /* 大きくなったヘッダーの高さ分だけ下げる */
 }
 
 .section-inner {
